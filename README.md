@@ -319,6 +319,7 @@ addresses one by the bean the application injects.
 | Redis | `target(RedisDataSource.class)`, or the Vert.x clients; standalone mode |
 | MongoDB | `target(MongoClient.class)` or the reactive client; standalone servers |
 | Mailer | `target(Mailer.class)`, a named one with its `@MailerName` literal; with `quarkus.mailer.mock=false` |
+| Quarkus Amazon Services | `target(DynamoDbClient.class)`, a named one with its `@AmazonClient` literal; with an `endpoint-override`, which Dev Services set |
 | SmallRye GraphQL client | the typesafe interface, or a dynamic client by name |
 | gRPC client | `target(Greeter.class, GrpcClient.Literal.of("greeter"))` |
 | Kafka | the emitter or client bean |

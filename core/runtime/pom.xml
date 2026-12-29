@@ -118,6 +118,7 @@
                                 <artifact>${project.groupId}:quarkus-resiliency-testing-mongodb:${project.version}</artifact>
                                 <artifact>${project.groupId}:quarkus-resiliency-testing-mailer:${project.version}</artifact>
                                 <artifact>${project.groupId}:quarkus-resiliency-testing-vertx:${project.version}</artifact>
+                                <artifact>${project.groupId}:quarkus-resiliency-testing-amazon-services:${project.version}</artifact>
                             </conditionalDependencies>
                         </configuration>
                     </execution>

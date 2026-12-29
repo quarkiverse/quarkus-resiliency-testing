@@ -30,6 +30,7 @@
         <module>mailer</module>
         <module>vertx</module>
         <module>cxf</module>
+        <module>amazon-services</module>
     </modules>
 
     <build>

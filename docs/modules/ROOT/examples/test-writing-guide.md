@@ -85,6 +85,7 @@ The first column is the name `getTargets` shows and the configuration property i
 | `redis:<name>`, `quarkus.redis[.<name>].hosts` | `faults.target(RedisDataSource.class)`, with `RedisClientName.Literal.of("<name>")` for a named one |
 | `mongodb:<name>`, `quarkus.mongodb[.<name>].connection-string` or `.hosts` | `faults.target(MongoClient.class)`, with `MongoClientName.Literal.of("<name>")` for a named one |
 | `mailer:<name>`, `quarkus.mailer[.<name>].host` / `.port` | `faults.target(Mailer.class)`, with `MailerName.Literal.of("<name>")` for a named one; the mailer needs `mock=false`, or it sends nothing in tests |
+| `amazon:<service>:<name>`, `quarkus.<service>[.<name>].endpoint-override` | `faults.target(DynamoDbClient.class)`: the sync or async client of the service, with `new AmazonClientLiteral("<name>")` for a named one |
 | `graphql-client:<key>`, `quarkus.smallrye-graphql-client.<key>.url` | `faults.target(LuckyClient.class)`: the typesafe client interface |
 | `grpc-client:<name>`, `quarkus.grpc.clients.<name>.host` / `.port` / `.test-port` | `faults.target(Greeter.class, GrpcClient.Literal.of("<name>"))`; the client needs `test-port` set, or it is not proxied in tests |
 | `langchain4j:<provider>:<name>`, `quarkus.langchain4j.<provider>[.<name>].base-url` | `faults.target(ChatModel.class, ModelName.Literal.of("<name>"))`, or the AI service interface that uses the model |

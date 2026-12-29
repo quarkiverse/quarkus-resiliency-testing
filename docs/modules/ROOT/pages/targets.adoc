@@ -43,6 +43,9 @@ Pass the type and the qualifiers the application would inject:
 |Quarkus CXF SOAP client
 |`faults.target(SoapService.class)` for an unambiguously resolved non-alternative client, or `faults.target(HelloSoapService.class, new CXFClientLiteral("client"))` to select a named client
 
+|Quarkus Amazon Services client
+|`faults.target(DynamoDbClient.class)`, or its async client, for the default one, `faults.target(S3Client.class, new AmazonClientLiteral("reports"))` for a named one
+
 |JDBC datasource
 |`faults.target(DataSource.class)` for the default one, `faults.target(DataSource.class, new DataSourceLiteral("users"))` for a named one
 
@@ -148,6 +151,9 @@ NOTE: A registry name such as `datasource:<default>:jdbc` cannot be used to sele
 
 |`quarkus.cxf.client.<name>.client-endpoint-url`
 |`cxf:<name>`
+
+|`quarkus.<service>[.<name>].endpoint-override`, of a Quarkus Amazon Services extension
+|`amazon:<service>:<name>`; `amazon:<service>` is every client of the service
 |===
 
 [#application-supplied-clients]
@@ -245,6 +251,29 @@ through the network fault proxy. When this property is omitted, the extension su
 The service interface can be explicitly configured using
 `quarkus.cxf.client."client-name".service-interface`, or inferred from
 a named `@CXFClient` injection point.
+
+== Quarkus Amazon Services
+
+The sync and the async client of every service that has its own extension, such as `S3Client`, `SqsAsyncClient` or `DynamoDbClient`, are addressed by their type, and a named one by its `AmazonClientLiteral` as well.
+Here the retries of the AWS SDK absorb two errors of DynamoDB:
+
+[source,java]
+----
+try (ActiveFault f = faults.target(DynamoDbClient.class).http().forFirst(2).http().respondsWith(503)) {
+    when()
+            .get("/orders/1")
+            .then()
+            .statusCode(200);
+}
+----
+
+A client is proxied through the `endpoint-override` of its service, which Dev Services set.
+Without one the client connects to AWS directly and has no target.
+
+* The sync and the async client of a service share one endpoint, and so does a named client without an `endpoint-override` of its own: a fault on one of them reaches the others.
+* Clients built on top of another one, such as `S3TransferManager` or `DynamoDbEnhancedClient`, are not recognised; address the client behind them, `S3AsyncClient` or `DynamoDbClient`.
+* An endpoint configured for all services at once, with `quarkus.aws.endpoint-override`, is not proxied.
+* The proxy is reached by IP address, for which the AWS SDK always puts the S3 bucket in the path, whatever `quarkus.s3.path-style-access` says.
 
 == Datasources
 

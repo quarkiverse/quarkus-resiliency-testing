@@ -29,6 +29,7 @@
         <module>mongodb</module>
         <module>mailer</module>
         <module>cxf</module>
+        <module>amazon-services</module>
     </modules>
 
     <dependencies>

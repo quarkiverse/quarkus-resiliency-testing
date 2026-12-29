@@ -39,6 +39,7 @@
         <byteman.version>4.0.28</byteman.version>
         <surefire-plugin.version>3.5.4</surefire-plugin.version>
         <quarkus-cxf.version>4.0.0.Beta1</quarkus-cxf.version>
+        <quarkus-amazon-services.version>4.0.0.Beta5</quarkus-amazon-services.version>
     </properties>
 
     <dependencyManagement>

@@ -56,7 +56,7 @@ This extension makes the dependency fail on purpose, inside the test JVM.
 
 == What Can You Test?
 
-Any outbound connection the extension recognises in the configuration can be faulted: REST Clients, Quarkus CXF SOAP clients,
+Any outbound connection the extension recognises in the configuration can be faulted: REST Clients, Quarkus CXF SOAP clients, Quarkus Amazon Services clients,
 JDBC and reactive datasources, Redis, MongoDB, mailers, GraphQL and gRPC clients, and Quarkus LangChain4j models, stores and MCP servers.
 
 Use it to check:

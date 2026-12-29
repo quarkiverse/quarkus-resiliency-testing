@@ -1,0 +1,10 @@
+name: Resiliency Testing - Amazon Services
+description: Network fault targets for the clients of Quarkus Amazon Services; included automatically next to quarkus-resiliency-testing when an extension of Quarkus Amazon Services is present
+metadata:
+  keywords:
+    - testing
+    - fault-injection
+  categories:
+    - "miscellaneous"
+  status: "experimental"
+  unlisted: true
